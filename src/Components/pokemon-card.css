@@ -1,5 +1,3 @@
-/* pokemoncard.css - Fully Responsive */
-
 * {
   margin: 0;
   padding: 0;
@@ -10,6 +8,7 @@ body {
   font-family: cursive;
   background: #96a8a4;
   overflow-x: hidden;
+  scroll-behavior: smooth;
 }
 
 /* Header Styles - Responsive */
@@ -26,7 +25,18 @@ header {
   font-size: clamp(1.8rem, 4vw, 3rem);
   text-align: center;
   color: #2c3e50;
-  text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+  animation: tittle 1s ease 1;
+}
+@keyframes tittle {
+  from {
+    transform: translateY(-50px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
 }
 
 header input[type="search"] {
@@ -41,7 +51,18 @@ header input[type="search"] {
   border: 2px solid #ddd;
   border-radius: 25px;
   transition: all 0.3s ease;
-  box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+  animation: searchCenter 1s ease-in-out 1;
+}
+@keyframes searchCenter {
+  0% {
+    transform: translateY(100px);
+    opacity: 0;
+  }
+  100% {
+    transform: translateY(0);
+    opacity: 1;
+  }
 }
 
 header input[type="search"]::placeholder {
@@ -50,6 +71,7 @@ header input[type="search"]::placeholder {
 }
 
 header input[type="search"]:focus::placeholder {
+  transform: rotateX(10deg);
   color: transparent;
 }
 
@@ -58,7 +80,6 @@ header input[type="search"]:focus {
   box-shadow: 0 0 20px rgba(52, 152, 219, 0.3);
 }
 
-/* Loader Styles */
 .loader {
   width: 50px;
   height: 50px;
@@ -70,11 +91,13 @@ header input[type="search"]:focus {
 }
 
 @keyframes spin {
-  0% { transform: rotate(0deg); }
-  100% { transform: rotate(360deg); }
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
 }
-
-/* Pokemon Cards Container - Responsive Grid */
 .pokemon-card-container {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
@@ -84,24 +107,37 @@ header input[type="search"]:focus {
   margin: 0 auto;
   list-style: none;
 }
-
-/* Individual Pokemon Card */
 .pokemon-card {
   background-color: white;
   border-radius: 20px;
   overflow: hidden;
-  box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
   transition: all 0.3s ease;
   position: relative;
   min-height: 400px;
   display: flex;
   flex-direction: column;
   border: 2px solid #e1e8ed;
+  animation: cards ease-in 1;
+  animation-timeline: view();
+  animation-range: entry 0 cover 40%;
+  scroll-behavior: smooth;
 }
-
+@keyframes cards {
+  from {
+    transform: translateY(50px) translateX(-30px);
+    opacity: 0;
+    scale: 0.5;
+  }
+  to {
+    scale: 1;
+    transform: translateY(0) translateX(0);
+    opacity: 1;
+  }
+}
 .pokemon-card:hover {
   transform: translateY(-10px);
-  box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
 }
 
 /* Card Background Effect */
@@ -133,7 +169,7 @@ header input[type="search"]:focus {
   margin: 20px auto 0;
   object-fit: contain;
   transition: all 0.3s ease;
-  filter: drop-shadow(0 5px 10px rgba(0,0,0,0.2));
+  filter: drop-shadow(0 5px 10px rgba(0, 0, 0, 0.2));
 }
 
 .pokemon-card:hover img {
@@ -170,11 +206,12 @@ header input[type="search"]:focus {
   color: white;
   font-size: 0.9rem;
   background: linear-gradient(135deg, #012c55, #1e5f8b);
-  font-family: "Lucida Sans", "Lucida Sans Regular", "Lucida Grande", "Lucida Sans Unicode", Geneva, Verdana, sans-serif;
+  font-family: "Lucida Sans", "Lucida Sans Regular", "Lucida Grande",
+    "Lucida Sans Unicode", Geneva, Verdana, sans-serif;
   border-radius: 20px;
   padding: 8px 16px;
   min-width: 100px;
-  box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
   text-transform: capitalize;
 }
 
@@ -197,13 +234,13 @@ header input[type="search"]:focus {
   font-size: 0.85rem;
   color: #495057;
   font-weight: 500;
-  box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
   transition: all 0.2s ease;
 }
 
 .grid-three-cols p:hover {
   transform: translateY(-2px);
-  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
 }
 
 .grid-three-cols span {
@@ -237,16 +274,16 @@ header input[type="search"]:focus {
     padding: 30px 20px;
     gap: 20px;
   }
-  
+
   .pokemon-card {
     min-height: 380px;
   }
-  
+
   .pokemon-card img {
     height: 120px;
     width: 120px;
   }
-  
+
   .grid-three-cols {
     grid-template-columns: repeat(2, 1fr);
     gap: 8px;
@@ -260,28 +297,28 @@ header input[type="search"]:focus {
     padding: 0 15px;
     margin-top: 15px;
   }
-  
+
   .pokemon-card-container {
     grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
     padding: 25px 15px;
     gap: 18px;
   }
-  
+
   .pokemon-card {
     min-height: 360px;
   }
-  
+
   .pokemon-card img {
     height: 110px;
     width: 110px;
   }
-  
+
   .grid-three-cols {
     grid-template-columns: repeat(2, 1fr);
     gap: 6px;
     padding: 10px;
   }
-  
+
   .grid-three-cols p {
     padding: 6px 10px;
     font-size: 0.8rem;
@@ -295,52 +332,52 @@ header input[type="search"]:focus {
     margin-top: 10px;
     gap: 15px;
   }
-  
+
   header input[type="search"] {
     height: 45px;
     font-size: 0.9rem;
     min-width: 250px;
   }
-  
+
   .pokemon-card-container {
     grid-template-columns: 1fr;
     padding: 20px 10px;
     gap: 15px;
     max-width: 400px;
   }
-  
+
   .pokemon-card {
     min-height: 340px;
     margin: 0 auto;
     width: 100%;
     max-width: 320px;
   }
-  
+
   .pokemon-card img {
     height: 100px;
     width: 100px;
   }
-  
+
   .pok-name h1 {
     font-size: 1.3rem;
   }
-  
+
   .pok-type p {
     font-size: 0.85rem;
     padding: 6px 12px;
   }
-  
+
   .grid-three-cols {
     grid-template-columns: 1fr 1fr;
     gap: 5px;
     padding: 8px;
   }
-  
+
   .grid-three-cols p {
     padding: 5px 8px;
     font-size: 0.75rem;
   }
-  
+
   .grid-three-cols span {
     font-size: 0.7rem;
   }
@@ -351,22 +388,22 @@ header input[type="search"]:focus {
   .pokemon-card-container {
     padding: 15px 5px;
   }
-  
+
   .pokemon-card {
     min-height: 320px;
     max-width: 280px;
   }
-  
+
   .pokemon-card img {
     height: 90px;
     width: 90px;
   }
-  
+
   header input[type="search"] {
     min-width: 220px;
     height: 40px;
   }
-  
+
   .grid-three-cols {
     grid-template-columns: 1fr;
   }
@@ -377,11 +414,11 @@ header input[type="search"]:focus {
   .pokemon-card:hover {
     transform: none;
   }
-  
+
   .pokemon-card:hover::before {
     transform: scale(1.1);
   }
-  
+
   .pokemon-card:hover img {
     transform: none;
   }
